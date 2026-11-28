@@ -2,6 +2,12 @@
 
 The changes of each release of owpac/actions. The workflow release-pr writes this file.
 
+## [2026.11.5](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.5) - 2026-11-28
+
+### Bug fixes
+
+- code of the review points, with failure switches (sandbox cycle 4) ([#8](https://github.com/owpac/actions-sandbox/pull/8))
+
 ## [2026.11.4](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.4) - 2026-11-28
 
 ### Bug fixes
@@ -22,4 +28,10 @@ The changes of each release of owpac/actions. The workflow release-pr writes thi
 
 ## [2026.11.1](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.1) - 2026-11-28
 
-The first release. The git history of `main` gives the changes before this release.
+### Features
+
+- shared release workflows (sandbox test) ([#1](https://github.com/owpac/actions-sandbox/pull/1))
+
+### Other
+
+- start the repository
