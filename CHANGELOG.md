@@ -2,6 +2,16 @@
 
 The changes of each release of owpac/actions. The workflow release-pr writes this file.
 
+## [2026.11.9](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.9) - 2026-11-28
+
+### Bug fixes
+
+- final code of the review points, with no failure switch (sandbox cycle 7) ([#15](https://github.com/owpac/actions-sandbox/pull/15))
+
+### Tests
+
+- correct the GitHub release of the job publish (sandbox cycle 6)
+
 ## [2026.11.8](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.8) - 2026-11-28
 
 ### Tests
