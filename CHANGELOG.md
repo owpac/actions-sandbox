@@ -4,6 +4,10 @@ The changes of each release of owpac/actions. The workflow release-pr writes thi
 
 ## [2026.11.7](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.7) - 2026-11-28
 
+### Bug fixes
+
+- abandon the release 2026.11.7 (sandbox)
+
 ### Tests
 
 - the recovery push of the release cycle 5 (sandbox)
