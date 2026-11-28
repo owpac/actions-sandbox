@@ -1,0 +1,24 @@
+# Sandbox only: a project that calls release-docker.yml in real mode, with the test image.
+name: release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: owpac/actions-sandbox/.github/workflows/release-docker.yml@2a589bbf780c8644697ac7932214a809ae9a45ea # 2026.11.1
+    permissions:
+      contents: write
+      packages: write
+    with:
+      database: postgres
+      context: release/test/fixtures/docker
+      paths: |
+        release/test/fixtures/**
+      container-environment: |
+        SECRET_KEY_BASE=<random>
