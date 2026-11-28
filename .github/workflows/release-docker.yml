@@ -394,7 +394,8 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
           COMMIT: ${{ needs.version.outputs.commit }}
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          # Sandbox only, cycle 6: a repository that does not exist. The tag push works, but not the GitHub release.
+          GH_REPO: owpac/no-such-repository
           REPOSITORY: ${{ github.repository }}
           PROJECT_NAME: ${{ inputs.name }}
           FIRST_RELEASE_AFTER_SHA: ${{ inputs.first-release-after-sha }}
