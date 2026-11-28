@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   release:
-    uses: owpac/actions-sandbox/.github/workflows/release-docker.yml@2a589bbf780c8644697ac7932214a809ae9a45ea # 2026.11.1
+    uses: ./.github/workflows/release-docker.yml
     permissions:
       contents: write
       packages: write
