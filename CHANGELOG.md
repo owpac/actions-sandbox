@@ -1,8 +1,17 @@
 # Changelog
 
-The changes of each release of owpac/actions. The workflow release-pr writes this file.
+The changes of each release of owpac/actions-sandbox. The workflow release-pr writes this file.
 
-## [2026.11.9](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.9) - 2026-11-28
+## [v2026.11.10](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.10)
+
+### Tests
+
+- try runner-switch.yml of owpac/actions (pull request 5)
+- remove the test of runner-switch.yml
+- release files with release-files.yml of owpac/actions
+- check the permissions of the draft conversion
+
+## [v2026.11.9](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.9)
 
 ### Bug fixes
 
@@ -12,13 +21,13 @@ The changes of each release of owpac/actions. The workflow release-pr writes thi
 
 - correct the GitHub release of the job publish (sandbox cycle 6)
 
-## [2026.11.8](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.8) - 2026-11-28
+## [v2026.11.8](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.8)
 
 ### Tests
 
 - break the GitHub release of the job publish (sandbox cycle 6)
 
-## [2026.11.7](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.7) - 2026-11-28
+## [v2026.11.7](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.7)
 
 ### Bug fixes
 
@@ -28,37 +37,37 @@ The changes of each release of owpac/actions. The workflow release-pr writes thi
 
 - the recovery push of the release cycle 5 (sandbox)
 
-## [2026.11.6](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.6) - 2026-11-28
+## [v2026.11.6](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.6)
 
 ### Tests
 
 - a commit for the release cycle 5 (sandbox)
 
-## [2026.11.5](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.5) - 2026-11-28
+## [v2026.11.5](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.5)
 
 ### Bug fixes
 
 - code of the review points, with failure switches (sandbox cycle 4) ([#8](https://github.com/owpac/actions-sandbox/pull/8))
 
-## [2026.11.4](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.4) - 2026-11-28
+## [v2026.11.4](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.4)
 
 ### Bug fixes
 
 - final code of the review (sandbox cycle 3) ([#6](https://github.com/owpac/actions-sandbox/pull/6))
 
-## [2026.11.3](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.3) - 2026-11-28
+## [v2026.11.3](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.3)
 
 ### Tests
 
 - a commit for the release cycle 2
 
-## [2026.11.2](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.2) - 2026-11-28
+## [v2026.11.2](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.2)
 
 ### Tests
 
 - release the test image with release-docker.yml ([#3](https://github.com/owpac/actions-sandbox/pull/3))
 
-## [2026.11.1](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.1) - 2026-11-28
+## [v2026.11.1](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.1)
 
 ### Features
 
