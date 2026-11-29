@@ -1,0 +1,27 @@
+# Test of runner-switch.yml of owpac/actions (pull request 5). Remove after the test.
+#
+# A job of a project: it reads its runner in the variable RUNNER_X64. The input fail makes it fail.
+name: runner-switch-target
+
+on:
+  workflow_dispatch:
+    inputs:
+      fail:
+        description: Make the job fail.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  target:
+    runs-on: ${{ vars.RUNNER_X64 || 'ubuntu-24.04' }}
+    timeout-minutes: 5
+    steps:
+      - name: Pass or fail
+        env:
+          FAIL: ${{ inputs.fail }}
+        run: |
+          echo "runner=$RUNNER_NAME"
+          [ "$FAIL" != true ]

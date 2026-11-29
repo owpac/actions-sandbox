@@ -1,0 +1,36 @@
+# Test of runner-switch.yml of owpac/actions (pull request 5). Remove after the test.
+#
+# The repository is public: GitHub always starts the jobs. The jobs of runner-switch.yml run on the
+# runners of GitHub (inputs runner-x64 and runner-arm64), with no runners of Ubicloud.
+name: runner-switch
+
+on:
+  workflow_run:
+    workflows: [runner-switch-target]
+    types: [completed]
+  repository_dispatch:
+    types: [runner-switch-delete-run]
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: switch moves the Linux jobs to the runners of the switch, github moves them back to GitHub.
+        type: choice
+        options: [switch, github]
+
+permissions:
+  contents: read
+
+jobs:
+  runner-switch:
+    uses: owpac/actions/.github/workflows/runner-switch.yml@f7bbed78ce2728ad59760397f08f2dcd38f66682 # pull request 5
+    permissions:
+      actions: write
+      checks: read
+      contents: read
+    with:
+      release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+      runners: ${{ inputs.runners }}
+      runner-x64: ubuntu-24.04
+      runner-arm64: ubuntu-24.04-arm
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
