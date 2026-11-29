@@ -1,4 +1,5 @@
-# Sandbox only: a project that calls release-docker.yml in real mode, with the test image.
+# Sandbox only: a project with files. It calls release-files.yml of owpac/actions by SHA, in real
+# mode, with the build action of .github/actions/release-build on 3 runners.
 name: release
 
 on:
@@ -11,14 +12,23 @@ permissions:
 
 jobs:
   release:
-    uses: ./.github/workflows/release-docker.yml
+    uses: owpac/actions/.github/workflows/release-files.yml@3ae3a19f72234d9eabbd644ccf935b030cbc3211 # feat/release-files
     permissions:
       contents: write
-      packages: write
+      actions: write
+      pull-requests: write
     with:
-      database: postgres
-      context: release/test/fixtures/docker
-      paths: |
-        release/test/fixtures/**
-      container-environment: |
-        SECRET_KEY_BASE=<random>
+      files: |
+        app-linux-x64.bin
+        app-linux-arm64.bin
+        app-macos-arm64.bin
+      builds: |
+        linux-x64 ubuntu-24.04
+        linux-arm64 ubuntu-24.04-arm
+        macos-arm64 macos-15
+      checksums-file: SHA256SUMS
+      build-paths: |
+        app/**
+      manual-test: true
+      check-pull-requests: false
+      retention-days: 7

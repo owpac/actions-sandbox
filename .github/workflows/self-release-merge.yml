@@ -1,5 +1,5 @@
-# The merge of the release pull request of owpac/actions each day at 19:00 UTC, with the reusable
-# workflow release-merge.yml of this commit.
+# Sandbox only: the merge of the release pull request each day at 19:00 UTC, with
+# release-merge.yml of owpac/actions by SHA.
 name: self-release-merge
 
 on:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   release-merge:
-    uses: ./.github/workflows/release-merge.yml
+    uses: owpac/actions/.github/workflows/release-merge.yml@3ae3a19f72234d9eabbd644ccf935b030cbc3211 # feat/release-files
     with:
       release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
     secrets:

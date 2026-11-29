@@ -1,6 +1,6 @@
-# The release pull request of owpac/actions, with the reusable workflow release-pr.yml of this
-# commit. The repository has the variable RELEASE_APP_CLIENT_ID and the secret
-# RELEASE_APP_PRIVATE_KEY of the GitHub App of the releases.
+# Sandbox only: the release pull request, with release-pr.yml of owpac/actions by SHA. The
+# repository has the variable RELEASE_APP_CLIENT_ID and the secret RELEASE_APP_PRIVATE_KEY of the
+# GitHub App of the releases.
 name: self-release-pr
 
 on:
@@ -15,9 +15,13 @@ permissions:
 
 jobs:
   release-pr:
-    uses: ./.github/workflows/release-pr.yml
+    uses: owpac/actions/.github/workflows/release-pr.yml@3ae3a19f72234d9eabbd644ccf935b030cbc3211 # feat/release-files
     with:
       release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
-      name: owpac/actions
+      name: owpac/actions-sandbox
+      manual-test: true
+      version-files: |
+        app/Cargo.toml ^version = "(.+)"$
+        app/Cargo.lock ^name = "app"\nversion = "(.+)"$
     secrets:
       RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

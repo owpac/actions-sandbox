@@ -1,0 +1,31 @@
+# Sandbox only: the build action of a project, for the test of release-files.yml of owpac/actions.
+# It writes one small file for each build, from app/source.txt. It fails if git sees a change in the
+# checkout: the copy of the action must stay out of git status.
+name: release-build
+description: Write one small file for each build.
+inputs:
+  build:
+    description: The name of the build.
+    required: true
+  version:
+    description: The version of the release.
+    required: true
+  output-directory:
+    description: The folder of the release files.
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BUILD: ${{ inputs.build }}
+        VERSION: ${{ inputs.version }}
+        OUTPUT: ${{ inputs.output-directory }}
+      run: |
+        status="$(git status --porcelain)"
+        if [ -n "$status" ]; then
+          echo "::error::git sees a change in the checkout: $status"
+          exit 1
+        fi
+        printf 'app %s, build %s, %s\n%s\n' "$VERSION" "$BUILD" "$(uname -sm)" "$(cat app/source.txt)" > "$OUTPUT/app-$BUILD.bin"
+        cat "$OUTPUT/app-$BUILD.bin"
