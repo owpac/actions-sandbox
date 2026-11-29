@@ -2,6 +2,12 @@
 
 The changes of each release of owpac/actions-sandbox. The workflow release-pr writes this file.
 
+## [v2026.11.11](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.11)
+
+### Features
+
+- change the source of the test files again
+
 ## [v2026.11.10](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.10)
 
 ### Features
