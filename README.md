@@ -323,3 +323,5 @@ To update git-cliff, change `VERSION` and `ARCHIVES` in [`install_git_cliff.rb`]
 ## License
 
 [MIT](LICENSE)
+
+The sandbox also tests release-files.yml of owpac/actions.
