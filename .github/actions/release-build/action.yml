@@ -1,0 +1,25 @@
+# Sandbox only: the build action of a project, for the test of release-files.yml of owpac/actions.
+name: release-build
+description: Write a small file for each build.
+inputs:
+  build:
+    description: The name of the build.
+    required: true
+  version:
+    description: The version of the release.
+    required: true
+  output-directory:
+    description: The folder of the release files.
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BUILD: ${{ inputs.build }}
+        VERSION: ${{ inputs.version }}
+        OUTPUT: ${{ inputs.output-directory }}
+      run: |
+        echo "action path: $GITHUB_ACTION_PATH"
+        mkdir -p "$OUTPUT"
+        printf 'app %s, build %s, %s\n' "$VERSION" "$BUILD" "$(uname -sm)" > "$OUTPUT/app-$BUILD.bin"

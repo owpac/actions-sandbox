@@ -1,0 +1,16 @@
+# Sandbox only: a test of the skeleton of release-files.yml of owpac/actions, in a remote call
+# pinned by SHA.
+name: test-release-files
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: owpac/actions/.github/workflows/release-files.yml@87f50dba132d9afd62bc88d96abd4718cc63d930 # feat/release-files
+    permissions:
+      contents: write
+      pull-requests: write
