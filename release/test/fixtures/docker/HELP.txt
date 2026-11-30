@@ -1,1 +1,2 @@
 Help of the test image. The input ignore-paths keeps this file out of the key.
+A second line of the help.
