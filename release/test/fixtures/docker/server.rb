@@ -47,3 +47,5 @@ check_database(ENV["DATABASE_URL"]) if ENV["DATABASE_URL"]
 server = TCPServer.new("0.0.0.0", PORT)
 puts "The server answers on the port #{PORT}."
 loop { answer(server.accept) }
+
+# The sandbox changed this file to test a new key of the image (2026-11-30).
