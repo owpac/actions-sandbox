@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   release-merge:
-    uses: owpac/actions/.github/workflows/release-merge.yml@f59b86ceaf93fdeecb27dcdc26b6060dc4854a5f # fix/release-publish-path
+    uses: owpac/actions/.github/workflows/release-merge.yml@55cce98ad24fb5a3d20ada7a238ed80b4315bbb9 # feat/release-docker-build-key
     with:
       release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
     secrets:

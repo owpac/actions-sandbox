@@ -12,10 +12,11 @@ permissions:
 
 jobs:
   release:
-    uses: owpac/actions/.github/workflows/release-docker.yml@f59b86ceaf93fdeecb27dcdc26b6060dc4854a5f # fix/release-publish-path
+    uses: owpac/actions/.github/workflows/release-docker.yml@55cce98ad24fb5a3d20ada7a238ed80b4315bbb9 # feat/release-docker-build-key
     permissions:
       contents: write
       packages: write
+      pull-requests: write
     with:
       database: sqlite
       context: release/test/fixtures/docker
@@ -23,3 +24,7 @@ jobs:
         release/test/fixtures/**
       container-environment: |
         SECRET_KEY_BASE=<random>
+      # The files of the context out of the image: a change of these files keeps the candidate.
+      ignore-paths: |
+        release/test/fixtures/docker/HELP.txt
+      manual-test: true
