@@ -327,3 +327,4 @@ To update git-cliff, change `VERSION` and `ARCHIVES` in [`install_git_cliff.rb`]
 The sandbox also tests release-files.yml of owpac/actions.
 
 The sandbox tests the key of the candidate (2026-11-30).
+The key of release-files.yml does not have the Markdown files (2026-11-30).
