@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   release:
-    uses: owpac/actions/.github/workflows/release-files.yml@55cce98ad24fb5a3d20ada7a238ed80b4315bbb9 # feat/release-docker-build-key
+    uses: owpac/actions/.github/workflows/release-files.yml@da8021d2ef1bbc9e3244cf967b253626f6b15edf # 2026.11.7
     permissions:
       contents: write
       actions: write
