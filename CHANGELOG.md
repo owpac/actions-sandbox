@@ -8,6 +8,14 @@ The changes of each release of owpac/actions-sandbox. The workflow release-pr wr
 
 - change the source of the test files again
 
+### Bug fixes
+
+- abandon the version 2026.11.11 with no candidate
+
+### Tests
+
+- call owpac/actions at e0e5c2e
+
 ## [v2026.11.10](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.10)
 
 ### Features
