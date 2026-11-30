@@ -2,6 +2,20 @@
 
 The changes of each release of owpac/actions-sandbox. The workflow release-pr writes this file.
 
+## [v2026.11.13](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.13)
+
+### Bug fixes
+
+- add a comment to the server of the test image
+
+### Documentation
+
+- add a line to the README and to the notes of the test image
+
+### Tests
+
+- call owpac/actions at 55cce98, with manual-test and the key of the image
+
 ## [v2026.11.12](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.12)
 
 ### Tests
