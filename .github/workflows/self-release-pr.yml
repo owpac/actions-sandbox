@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   release-pr:
-    uses: owpac/actions/.github/workflows/release-pr.yml@1c221caa07c1ac7e0c488179409bc56f6636684a # feat/release-files
+    uses: owpac/actions/.github/workflows/release-pr.yml@7e3429bad0218d6b72e92a8fb87990df35be7144 # feat/release-files
     with:
       release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
       name: owpac/actions-sandbox
