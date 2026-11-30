@@ -30,5 +30,5 @@ jobs:
       build-paths: |
         app/**
       manual-test: true
-      check-pull-requests: false
+      check-pull-requests: true
       retention-days: 7
