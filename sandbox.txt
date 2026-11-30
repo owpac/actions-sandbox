@@ -1,2 +1,3 @@
 cycle 5: build, then a failed publish
 cycle 5: the recovery push
+cycle 6: a pull request that changes no file of the image
