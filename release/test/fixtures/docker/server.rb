@@ -1,5 +1,5 @@
 # A minimal web server for the integration test of release-docker.yml. It answers GET /up with 200
-# on the port 3000, as a Rails app, and each other request with 404.
+# on the port 3000, as a Rails app, and each other request with 404 (cycle 6, commit B).
 #
 # If DATABASE_URL is set, the server first makes sure that a PostgreSQL server answers at the host
 # and the port of this URL. The server sends an SSLRequest, and a PostgreSQL server answers S or
