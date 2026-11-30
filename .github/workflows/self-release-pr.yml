@@ -15,11 +15,10 @@ permissions:
 
 jobs:
   release-pr:
-    uses: owpac/actions/.github/workflows/release-pr.yml@7e3429bad0218d6b72e92a8fb87990df35be7144 # feat/release-files
+    uses: owpac/actions/.github/workflows/release-pr.yml@f59b86ceaf93fdeecb27dcdc26b6060dc4854a5f # fix/release-publish-path
     with:
       release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
       name: owpac/actions-sandbox
-      manual-test: true
       version-files: |
         app/Cargo.toml ^version = "(.+)"$
         app/Cargo.lock ^name = "app"\nversion = "(.+)"$

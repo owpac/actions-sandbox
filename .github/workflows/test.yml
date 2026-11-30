@@ -1,10 +1,7 @@
-# The CI of owpac/actions, for each pull request: the tests and the lint of the release scripts, the
-# lint of the workflows, and an integration test of release-docker.yml.
-#
-# The integration test calls release-docker.yml of this commit with a minimal image
-# (release/test/fixtures/docker): one time with PostgreSQL, one time with SQLite. check-only builds
-# and starts the image on the 2 platforms, with no push and no release: also in the release pull
-# request.
+# The CI of the sandbox, for each pull request: the tests and the lint of the release scripts, and
+# the lint of the workflows. The sandbox has no integration test: release.yml calls
+# release-docker.yml of owpac/actions in real mode, and a local copy in check-only mode has the same
+# concurrency groups.
 name: test
 
 on:
@@ -61,37 +58,3 @@ jobs:
       - name: Lint the workflows with actionlint
         run: docker run --rm --volume "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
 
-  integration:
-    strategy:
-      fail-fast: false
-      matrix:
-        database: [postgres, sqlite]
-    uses: ./.github/workflows/release-docker.yml
-    # GitHub checks the permissions of each job of release-docker.yml, also of the jobs that do
-    # not run. check-only pushes nothing.
-    permissions:
-      contents: write
-      packages: write
-    with:
-      database: ${{ matrix.database }}
-      context: release/test/fixtures/docker
-      paths: |
-        release/**
-        .github/workflows/test.yml
-      container-environment: |
-        SECRET_KEY_BASE=<random>
-      check-only: true
-
-  # One check for the ruleset of main: the result of the 2 integration tests.
-  integration-result:
-    needs: integration
-    if: always()
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - name: Check the result of the integration tests
-        env:
-          RESULT: ${{ needs.integration.result }}
-        run: |
-          echo "The integration tests: $RESULT."
-          [ "$RESULT" = success ]
