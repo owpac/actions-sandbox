@@ -1,5 +1,6 @@
-# Sandbox only: a project with a Docker image. It calls release-docker.yml of owpac/actions by SHA,
-# in real mode, with the test image of release/test/fixtures/docker.
+# Sandbox only: a project with files. It calls release-files.yml of owpac/actions by SHA, in real
+# mode, with the build action of .github/actions/release-build on 2 runners. The key of the
+# candidate has all the files of the repository, except the files of ignore-paths.
 name: release
 
 on:
@@ -12,19 +13,24 @@ permissions:
 
 jobs:
   release:
-    uses: owpac/actions/.github/workflows/release-docker.yml@55cce98ad24fb5a3d20ada7a238ed80b4315bbb9 # feat/release-docker-build-key
+    uses: owpac/actions/.github/workflows/release-files.yml@55cce98ad24fb5a3d20ada7a238ed80b4315bbb9 # feat/release-docker-build-key
     permissions:
       contents: write
-      packages: write
+      actions: write
       pull-requests: write
     with:
-      database: sqlite
-      context: release/test/fixtures/docker
+      files: |
+        app-linux-x64.bin
+        app-linux-arm64.bin
+      builds: |
+        linux-x64 ubuntu-24.04
+        linux-arm64 ubuntu-24.04-arm
+      checksums-file: SHA256SUMS
       paths: |
-        release/test/fixtures/**
-      container-environment: |
-        SECRET_KEY_BASE=<random>
-      # The files of the context out of the image: a change of these files keeps the candidate.
+        app/**
       ignore-paths: |
-        release/test/fixtures/docker/HELP.txt
+        *.md
+        docs/
       manual-test: true
+      check-pull-requests: false
+      retention-days: 7
