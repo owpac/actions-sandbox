@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   release:
-    uses: owpac/actions/.github/workflows/release-files.yml@e0e5c2e3351e733d24b78159f0ffa4e6e0fdbf33 # feat/release-files
+    uses: owpac/actions/.github/workflows/release-files.yml@1c221caa07c1ac7e0c488179409bc56f6636684a # feat/release-files
     permissions:
       contents: write
       actions: write
