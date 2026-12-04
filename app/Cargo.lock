@@ -1,6 +1,6 @@
 [[package]]
 name = "app"
-version = "2026.11.13"
+version = "2026.12.1"
 
 [[package]]
 name = "log"

@@ -2,6 +2,22 @@
 
 The changes of each release of owpac/actions-sandbox. The workflow release-pr writes this file.
 
+## [v2026.12.1](https://github.com/owpac/actions-sandbox/releases/tag/2026.12.1)
+
+### Bug fixes
+
+- change the source of the app of the sandbox
+
+### Documentation
+
+- tell the key of the files in the README of the sandbox
+
+### Tests
+
+- release files with the key of all the files except ignore-paths (owpac/actions at 55cce98)
+- call owpac/actions at the release 2026.11.7
+- call owpac/actions at 059acdd, with the App for the tag (task-2ze6)
+
 ## [v2026.11.13](https://github.com/owpac/actions-sandbox/releases/tag/2026.11.13)
 
 ### Bug fixes
