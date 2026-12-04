@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   release:
-    uses: owpac/actions/.github/workflows/release-files.yml@059acdd3c2cb375e7802b776b0b9c1565eb0ec1d # fix/release-tag-workflows
+    uses: owpac/actions/.github/workflows/release-files.yml@b649961ccbab44018ea9999b8601ce1c58810605 # 2026.12.4
     permissions:
       contents: write
       actions: write
