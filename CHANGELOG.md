@@ -2,6 +2,14 @@
 
 The changes of each release of owpac/actions-sandbox. The workflow release-pr writes this file.
 
+## [v2026.12.2](https://github.com/owpac/actions-sandbox/releases/tag/2026.12.2)
+
+### Tests
+
+- change a workflow after the release commit (task-2ze6)
+- restore the comment of test.yml (task-2ze6)
+- call owpac/actions at the release 2026.12.4
+
 ## [v2026.12.1](https://github.com/owpac/actions-sandbox/releases/tag/2026.12.1)
 
 ### Bug fixes
