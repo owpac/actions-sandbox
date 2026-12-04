@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   release:
-    uses: owpac/actions/.github/workflows/release-files.yml@da8021d2ef1bbc9e3244cf967b253626f6b15edf # 2026.11.7
+    uses: owpac/actions/.github/workflows/release-files.yml@059acdd3c2cb375e7802b776b0b9c1565eb0ec1d # fix/release-tag-workflows
     permissions:
       contents: write
       actions: write
@@ -34,3 +34,6 @@ jobs:
       manual-test: true
       check-pull-requests: false
       retention-days: 7
+      release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
