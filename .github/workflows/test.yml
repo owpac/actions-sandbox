@@ -1,4 +1,4 @@
-# The CI of the sandbox , for each pull request: the tests and the lint of the release scripts, and
+# The CI of the sandbox, for each pull request: the tests and the lint of the release scripts, and
 # the lint of the workflows. The sandbox has no integration test: release.yml calls
 # release-docker.yml of owpac/actions in real mode, and a local copy in check-only mode has the same
 # concurrency groups.
